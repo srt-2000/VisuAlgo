@@ -2,9 +2,9 @@
 
 from collections.abc import Iterator
 
+from backend.domains.base import BaseSortStepValueObject
 from backend.domains.constants import SortingStatus
-from backend.domains.sorting import BaseSortStepValueObject
-from backend.utils.sorting import get_current_sort_status
+from backend.utils.sorting import get_current_sort_status_from_iter_position
 
 
 class SelectionSorter:
@@ -61,7 +61,7 @@ class SelectionSorter:
             array_copy[i], array_copy[min_idx] = array_copy[min_idx], array_copy[i]
 
             current_result_state: tuple[int, ...] = tuple(array_copy)
-            current_status: str = get_current_sort_status(
+            current_status: str = get_current_sort_status_from_iter_position(
                 iter_position=i,
                 max_pass_index=(n - 2),
             )

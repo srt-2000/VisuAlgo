@@ -1,7 +1,7 @@
 """Sample inputs and expected steps for selection-sort algorithm tests."""
 
+from backend.domains.base import BaseSortStepValueObject
 from backend.domains.constants import SortingStatus
-from backend.domains.sorting import BaseSortStepValueObject
 
 INPUT_DATA_SYNC_TEST: list[int] = [5, 89, 25, 42, 1, 5, 8, 14, 0, -2, 3]
 """Fixed list for the selection-sort golden step sequence."""

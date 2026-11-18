@@ -2,9 +2,9 @@
 
 from collections.abc import Iterator
 
+from backend.domains.base import BaseSortStepValueObject
 from backend.domains.constants import SortingStatus
-from backend.domains.sorting import BaseSortStepValueObject
-from backend.utils.sorting import get_current_sort_status
+from backend.utils.sorting import get_current_sort_status_from_iter_position
 
 
 class InsertionSorter:
@@ -46,7 +46,7 @@ class InsertionSorter:
                 check_index -= 1
 
             array_copy[check_index + 1] = current_value
-            current_status: str = get_current_sort_status(
+            current_status: str = get_current_sort_status_from_iter_position(
                 iter_position=current_index,
                 max_pass_index=len(array_copy) - 1,
             )

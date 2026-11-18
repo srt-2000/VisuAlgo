@@ -7,6 +7,7 @@ import pytest
 from backend.algorithms.binary_search import BinarySearch
 from backend.algorithms.sorting.bubble import BubbleSorter
 from backend.algorithms.sorting.insertion import InsertionSorter
+from backend.algorithms.sorting.merge import MergeSorter
 from backend.algorithms.sorting.quick import QuickSorter
 from backend.algorithms.sorting.selection import SelectionSorter
 from backend.domains.base import BaseAlgorithmLogDTO
@@ -80,6 +81,16 @@ def quick_sorter() -> QuickSorter:
         A quick sort algorithm object.
     """
     return QuickSorter()
+
+
+@pytest.fixture(scope="class")
+def merge_sorter() -> MergeSorter:
+    """Give tests one shared ``MergeSorter`` instance.
+
+    Returns:
+        A merge sort algorithm object.
+    """
+    return MergeSorter()
 
 
 @dataclass

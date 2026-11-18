@@ -1,13 +1,13 @@
-"""Labels for quick-sort recursion-tree branches."""
+"""Labels for recursion-tree branches in divide-and-conquer sorts."""
 
 from enum import StrEnum
 
 
 class RecursionTreeSide(StrEnum):
-    """Where the current partition sits in the recursion tree.
+    """Where the current call sits in the recursion tree.
 
     ``ROOT`` is the first call. ``LEFT`` / ``RIGHT`` mark the
-    subarrays built from values less / greater than the pivot.
+    left and right recursive branches (halves or partitions).
     """
 
     ROOT = "root"

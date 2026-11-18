@@ -4,7 +4,7 @@ import pandas as pd
 import streamlit as st
 
 from backend.algorithms.sorting.insertion import InsertionSorter
-from backend.domains.sorting import BaseSortAlgorithmLogDTO
+from backend.domains.base import BaseSortAlgorithmLogDTO
 from backend.services.sorting.insertion import InsertionSortProcessDataLogger
 from backend.utils.dataframe import get_dataframe_for_result_table
 from backend.utils.sorting import get_not_sorted_random_list

@@ -3,7 +3,10 @@
 from collections.abc import Iterable
 from random import randint
 
+from loguru import logger
+
 from backend.domains.constants import SortingStatus
+from backend.utils.constants import Messages
 
 
 def get_not_sorted_random_list(
@@ -32,7 +35,7 @@ def get_not_sorted_random_list(
     return random_list
 
 
-def get_current_sort_status(iter_position: int, max_pass_index: int) -> str:
+def get_current_sort_status_from_iter_position(iter_position: int, max_pass_index: int) -> str:
     """Say whether this step is still sorting or already the last one.
 
     Args:
@@ -46,6 +49,38 @@ def get_current_sort_status(iter_position: int, max_pass_index: int) -> str:
     """
 
     if iter_position == max_pass_index:
+        current_status: str = SortingStatus.READY
+    else:
+        current_status = SortingStatus.SORTING
+
+    return current_status
+
+
+def get_current_sort_status_from_array_len(result_len: int, array_len: int) -> str:
+    """Say whether this step is still sorting or already the last one.
+
+    Used by merge sort: a merge that rebuilt the full array is ``ready``.
+
+    Args:
+        result_len: Length of the step result we just finished.
+        array_len: Length of the original array we are sorting.
+
+    Returns:
+        ``ready`` when ``result_len`` equals ``array_len``, otherwise
+        ``sorting``.
+
+    Raises:
+        ValueError: If ``result_len`` or ``array_len`` is negative.
+    """
+
+    if result_len < 0:
+        logger.warning(Messages.LEN_LOWER_ZERO)
+        raise ValueError(f"{Messages.LEN_LOWER_ZERO_RAISING_MESSAGE} {result_len}")
+    if array_len < 0:
+        logger.warning(Messages.LEN_LOWER_ZERO)
+        raise ValueError(f"{Messages.LEN_LOWER_ZERO_RAISING_MESSAGE} {array_len}")
+
+    if result_len == array_len:
         current_status: str = SortingStatus.READY
     else:
         current_status = SortingStatus.SORTING

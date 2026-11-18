@@ -5,13 +5,16 @@ import pytest
 from backend.algorithms.sorting.bubble import BubbleSorter
 from backend.algorithms.sorting.constants import RecursionTreeSide
 from backend.algorithms.sorting.insertion import InsertionSorter
+from backend.algorithms.sorting.merge import MergeSorter
 from backend.algorithms.sorting.quick import QuickSorter
 from backend.algorithms.sorting.selection import SelectionSorter
+from backend.domains.base import BaseSortStepValueObject
 from backend.domains.constants import SortingStatus
-from backend.domains.sorting import BaseSortStepValueObject, QuickSortStepValueObject
+from backend.domains.sorting import MergeSortStepValueObject, QuickSortStepValueObject
 from backend.services.constants import Fields
 from backend.services.sorting.bubble import BubbleSortProcessDataLogger
 from backend.services.sorting.insertion import InsertionSortProcessDataLogger
+from backend.services.sorting.merge import MergeSortProcessDataLogger
 from backend.services.sorting.quick import QuickSortProcessDataLogger
 from backend.services.sorting.selection import SelectionSortProcessDataLogger
 
@@ -74,6 +77,21 @@ def quick_sort_process_data_logger(
         Logger with an empty ``algorithm_log``.
     """
     return QuickSortProcessDataLogger(quick_sorter)
+
+
+@pytest.fixture(scope="function")
+def merge_sort_process_data_logger(
+    merge_sorter: MergeSorter,
+) -> MergeSortProcessDataLogger:
+    """Build a fresh merge-sort process logger for one test.
+
+    Args:
+        merge_sorter: Shared merge sort engine fixture.
+
+    Returns:
+        Logger with an empty ``algorithm_log``.
+    """
+    return MergeSortProcessDataLogger(merge_sorter)
 
 
 @pytest.fixture(scope="function")
@@ -150,6 +168,24 @@ def selection_sort_test_step_data() -> BaseSortStepValueObject:
 
 
 @pytest.fixture(scope="function")
+def merge_sort_test_step_data() -> MergeSortStepValueObject:
+    """Provide one sample merge-sort step for logger tests.
+
+    Returns:
+        Frozen merge step with fixed depth, halves, and ``SORTING`` status.
+    """
+    step_data = MergeSortStepValueObject(
+        depth=1,
+        side=RecursionTreeSide.ROOT,
+        before=([2, 38], [33, -4]),
+        result=(-4, 2, 33, 38),
+        status=SortingStatus.SORTING,
+    )
+
+    return step_data
+
+
+@pytest.fixture(scope="function")
 def expected_log_fields() -> tuple[str, ...]:
     """Field names that every sort process log must fill.
 
@@ -176,6 +212,22 @@ def expected_quick_sort_log_fields() -> tuple[str, ...]:
         Fields.DEPTH,
         Fields.SIDE,
         Fields.PIVOT,
+        Fields.BEFORE,
+        Fields.RESULT,
+        Fields.SORT_STATUS,
+    )
+
+
+@pytest.fixture(scope="function")
+def expected_merge_sort_log_fields() -> tuple[str, ...]:
+    """Field names that merge sort process log must fill.
+
+    Returns:
+        Tuple of column names on ``MergeSortAlgorithmLogDTO``.
+    """
+    return (
+        Fields.DEPTH,
+        Fields.SIDE,
         Fields.BEFORE,
         Fields.RESULT,
         Fields.SORT_STATUS,

@@ -2,9 +2,14 @@
 
 import pytest
 
-from backend.utils.sorting import get_current_sort_status, get_not_sorted_random_list
+from backend.utils.sorting import (
+    get_current_sort_status_from_array_len,
+    get_current_sort_status_from_iter_position,
+    get_not_sorted_random_list,
+)
 from tests.utils.cases import (
     INDEXES_AND_STATUS_RESULTS,
+    LENGTHS_AND_STATUS_RESULTS,
     RANDOM_NOT_ZERO_LIST_LIMITS,
     RANDOM_ZERO_ELEMENTS_LIST,
 )
@@ -39,14 +44,36 @@ class TestGetNotSortedRandomList:
         assert random_list == empty_list
 
 
-class TestGetCurrentSortingStatus:
+class TestGetCurrentSortingStatusFromIterPosition:
     """Check the ready-versus-sorting rule for a step index."""
 
     @pytest.mark.parametrize("test_invariants", INDEXES_AND_STATUS_RESULTS)
     def test_all_invariants(self, test_invariants: tuple[int, int, str]) -> None:
         """The last index is ``ready``; every earlier index is still ``sorting``."""
         iter_position, array_last_index, expected_status = test_invariants
-        status: str = get_current_sort_status(iter_position=iter_position, max_pass_index=array_last_index)
+        status: str = get_current_sort_status_from_iter_position(
+            iter_position=iter_position, max_pass_index=array_last_index
+        )
 
         assert status == expected_status
         assert isinstance(status, str)
+
+
+class TestGetCurrentSortingStatusFromArrayLen:
+    """Check the ready-versus-sorting rule for result vs array length."""
+
+    @pytest.mark.parametrize("test_invariants", LENGTHS_AND_STATUS_RESULTS)
+    def test_all_invariants(self, test_invariants: tuple[int, int, str]) -> None:
+        """Equal lengths give ``ready``; shorter result stays ``sorting``; negatives raise."""
+        result_array_len, original_array_len, expected_status = test_invariants
+
+        if result_array_len >= 0 and original_array_len >= 0:
+            status: str = get_current_sort_status_from_array_len(
+                result_len=result_array_len, array_len=original_array_len
+            )
+
+            assert status == expected_status
+            assert isinstance(status, str)
+        else:
+            with pytest.raises(ValueError):
+                get_current_sort_status_from_array_len(result_len=result_array_len, array_len=original_array_len)

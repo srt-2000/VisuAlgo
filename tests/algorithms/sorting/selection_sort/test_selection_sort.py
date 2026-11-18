@@ -1,8 +1,8 @@
 """Unit tests for ``SelectionSorter.iter_steps``."""
 
 from backend.algorithms.sorting.selection import SelectionSorter
+from backend.domains.base import BaseSortStepValueObject
 from backend.domains.constants import SortingStatus
-from backend.domains.sorting import BaseSortStepValueObject
 from tests.algorithms.sorting.selection_sort.cases import (
     EXPECTED_DATA_SYNC_TEST,
     INPUT_DATA_SYNC_TEST,

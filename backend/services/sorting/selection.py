@@ -3,7 +3,7 @@
 from loguru import logger
 
 from backend.algorithms.sorting.selection import SelectionSorter
-from backend.domains.sorting import BaseSortAlgorithmLogDTO, BaseSortStepValueObject
+from backend.domains.base import BaseSortAlgorithmLogDTO, BaseSortStepValueObject
 from backend.services.constants import Messages
 from backend.services.exceptions import EmptyResultInProcessLogError
 

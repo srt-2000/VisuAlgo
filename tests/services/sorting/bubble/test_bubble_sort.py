@@ -2,8 +2,8 @@
 
 import pytest
 
+from backend.domains.base import BaseSortAlgorithmLogDTO, BaseSortStepValueObject
 from backend.domains.constants import SortingStatus
-from backend.domains.sorting import BaseSortAlgorithmLogDTO, BaseSortStepValueObject
 from backend.services.constants import Messages
 from backend.services.exceptions import EmptyResultInProcessLogError
 from backend.services.sorting.bubble import BubbleSortProcessDataLogger
