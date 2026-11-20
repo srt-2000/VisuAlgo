@@ -13,6 +13,7 @@ class PageTitle(StrEnum):
     BUBBLE_SORT_ALGORITHM = "Bubble Sort Algorithm"
     SELECTION_SORT_ALGORITHM = "Selection Sort Algorithm"
     QUICK_SORT_ALGORITHM = "Quick Sort Algorithm"
+    MERGE_SORT_ALGORITHM = "Merge Sort Algorithm"
 
 
 class Icon(StrEnum):

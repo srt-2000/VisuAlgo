@@ -14,6 +14,7 @@ class LeftNavigationTitle(StrEnum):
     BUBBLE_SORT = "Bubble Sort"
     SELECTION_SORT = "Selection Sort"
     QUICK_SORT = "Quick Sort"
+    MERGE_SORT = "Merge Sort"
 
 
 class LeftNavigationSubMenuNames(StrEnum):

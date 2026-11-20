@@ -75,3 +75,9 @@ class SortAlgorithmsPageContainer(BasePagesContainer):
         title=LeftNavigationTitle.QUICK_SORT,
         icon=Icon.SORT,
     )
+
+    merge_sort: StreamlitPage = streamlit.Page(
+        page=pages_paths.MERGE_SORT,
+        title=LeftNavigationTitle.MERGE_SORT,
+        icon=Icon.SORT,
+    )
