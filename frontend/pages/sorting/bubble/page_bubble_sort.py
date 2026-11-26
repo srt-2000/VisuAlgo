@@ -8,6 +8,7 @@ from backend.domains.base import BaseSortAlgorithmLogDTO
 from backend.services.sorting.bubble import BubbleSortProcessDataLogger
 from backend.utils.dataframe import get_dataframe_for_result_table
 from backend.utils.sorting import get_not_sorted_random_list
+from frontend.domains.session import SortingPageStateDomain
 from frontend.element_settings import Icon, PageTitle, SliderLiteral, TableBorderLiteral
 from frontend.pages.sorting.bubble.content import PageContent
 from frontend.pages.sorting.constants import Messages
@@ -24,7 +25,7 @@ from frontend.session.constants import PageName
 from frontend.session.sorting.session_state import get_sorting_page_state
 
 st.set_page_config(page_title=PageTitle.BUBBLE_SORT_ALGORITHM)
-page_state = get_sorting_page_state(page_name=PageName.BUBBLE)
+page_state: SortingPageStateDomain = get_sorting_page_state(page_name=PageName.BUBBLE)
 
 st.header(body=Header.BUBBLE_SORT, divider=Header.BUBBLE_SORT_HEADER_DIVIDER)
 st.markdown(body=PageContent.BUBBLE_SORT_WELCOME)

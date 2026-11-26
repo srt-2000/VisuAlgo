@@ -6,7 +6,7 @@ from backend.domains.base import BaseAlgorithmLogDTO
 
 
 @dataclass
-class SortingPageStateDTO:
+class SortingPageStateDomain:
     """Sorting-page state kept under one Streamlit session key.
 
     Attributes:
