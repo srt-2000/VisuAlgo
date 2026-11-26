@@ -10,7 +10,7 @@ from backend.utils.dataframe import get_dataframe_for_result_table
 from backend.utils.sorting import get_not_sorted_random_list
 from frontend.element_settings import Icon, PageTitle, SliderLiteral, TableBorderLiteral
 from frontend.pages.sorting.bubble.content import PageContent
-from frontend.pages.sorting.constants import Fields, Messages
+from frontend.pages.sorting.constants import Messages
 from frontend.pages.sorting.element_settings import (
     Button,
     Columns,
@@ -20,18 +20,13 @@ from frontend.pages.sorting.element_settings import (
     RightColumnSliderInt,
     RightColumnSliderStr,
 )
+from frontend.session.constants import PageName
+from frontend.session.sorting.session_state import get_sorting_page_state
 
 st.set_page_config(page_title=PageTitle.BUBBLE_SORT_ALGORITHM)
-
-if Fields.NOT_SORTED_ARRAY not in st.session_state:
-    st.session_state.not_sorted_array = None
-if Fields.SORTED_ARRAY not in st.session_state:
-    st.session_state.sorted_array = None
-if Fields.PROCESS_DATA not in st.session_state:
-    st.session_state.process_data = None
+page_state = get_sorting_page_state(page_name=PageName.BUBBLE)
 
 st.header(body=Header.BUBBLE_SORT, divider=Header.BUBBLE_SORT_HEADER_DIVIDER)
-
 st.markdown(body=PageContent.BUBBLE_SORT_WELCOME)
 
 left_column, right_column = st.columns(spec=Columns.RANDOM_LIST_DATA_COLUMNS_QUANTITY)
@@ -61,37 +56,36 @@ randomizer_min_value, randomizer_max_value = right_column.slider(
 not_sorted_column, sorted_column = st.columns(spec=Columns.LIST_RENDER_COLUMNS_QUANTITY, border=True)
 
 if not_sorted_column.button(label=Button.LABEL_CREATE):
-    st.session_state.not_sorted_array = get_not_sorted_random_list(
+    page_state.not_sorted_array = get_not_sorted_random_list(
         not_sorted_list_length,
         randomizer_min_value,
         randomizer_max_value,
     )
-    st.session_state.sorted_array = None
+    page_state.sorted_array = None
 
-if st.session_state.not_sorted_array is not None:
+if page_state.not_sorted_array is not None:
     not_sorted_column.info(body=Messages.NOT_SORTED_ARRAY, icon=Icon.DONE_OUTLINE)
-    not_sorted_column.write(tuple(st.session_state.not_sorted_array))
+    not_sorted_column.write(tuple(page_state.not_sorted_array))
 
     if sorted_column.button(label=Button.LABEL_SORT_IT):
-        not_sorted_array_copy: list[int] = st.session_state.not_sorted_array.copy()
-        insertion_sorting = BubbleSorter()
-        process_logger = BubbleSortProcessDataLogger(algorithm=insertion_sorting)
+        not_sorted_array_copy: list[int] = page_state.not_sorted_array.copy()
+        bubble_sorting = BubbleSorter()
+        process_logger = BubbleSortProcessDataLogger(algorithm=bubble_sorting)
         process_data: BaseSortAlgorithmLogDTO = process_logger.get_result_and_process_data(
             array=not_sorted_array_copy,
         )
         final_result: tuple[int, ...] = process_logger.get_result_array_from_process_log()
 
-        st.session_state.sorted_array = final_result
-        st.session_state.process_data = process_data
+        page_state.sorted_array = final_result
+        page_state.process_data = process_data
 
         st.balloons()
 
-if (st.session_state.sorted_array and st.session_state.process_data) is not None:
+if page_state.sorted_array is not None and page_state.process_data is not None:
     sorted_column.success(body=Messages.SORTED_ARRAY, icon=Icon.DONE_OUTLINE)
-    sorted_column.write(st.session_state.sorted_array)
-
+    sorted_column.write(page_state.sorted_array)
     data_frame_for_table: pd.DataFrame = get_dataframe_for_result_table(
-        data_for_dataframe=st.session_state.process_data
+        data_for_dataframe=page_state.process_data,
     )
 
     st.table(data=data_frame_for_table, border=TableBorderLiteral.HORIZONTAL_BORDER)
