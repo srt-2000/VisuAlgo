@@ -5,7 +5,11 @@ from dataclasses import dataclass
 import pytest
 
 from backend.algorithms.binary_search import BinarySearch
-from backend.algorithms.insertion_sort import InsertionSorter
+from backend.algorithms.sorting.bubble import BubbleSorter
+from backend.algorithms.sorting.insertion import InsertionSorter
+from backend.algorithms.sorting.merge import MergeSorter
+from backend.algorithms.sorting.quick import QuickSorter
+from backend.algorithms.sorting.selection import SelectionSorter
 from backend.domains.base import BaseAlgorithmLogDTO
 
 
@@ -17,6 +21,16 @@ def empty_list() -> list[int]:
         Empty list.
     """
     return []
+
+
+@pytest.fixture(scope="function")
+def one_element_array() -> list[int]:
+    """Provide a single-element list for edge-case tests.
+
+    Returns:
+        List with one int.
+    """
+    return [555]
 
 
 @pytest.fixture(scope="class")
@@ -37,6 +51,46 @@ def insertion_sorter() -> InsertionSorter:
         An insertion sort algorithm object.
     """
     return InsertionSorter()
+
+
+@pytest.fixture(scope="class")
+def bubble_sorter() -> BubbleSorter:
+    """Give tests one shared ``BubbleSorter`` instance.
+
+    Returns:
+        A bubble sort algorithm object.
+    """
+    return BubbleSorter()
+
+
+@pytest.fixture(scope="class")
+def selection_sorter() -> SelectionSorter:
+    """Give tests one shared ``SelectionSorter`` instance.
+
+    Returns:
+        A selection sort algorithm object.
+    """
+    return SelectionSorter()
+
+
+@pytest.fixture(scope="class")
+def quick_sorter() -> QuickSorter:
+    """Give tests one shared ``QuickSorter`` instance.
+
+    Returns:
+        A quick sort algorithm object.
+    """
+    return QuickSorter()
+
+
+@pytest.fixture(scope="class")
+def merge_sorter() -> MergeSorter:
+    """Give tests one shared ``MergeSorter`` instance.
+
+    Returns:
+        A merge sort algorithm object.
+    """
+    return MergeSorter()
 
 
 @dataclass

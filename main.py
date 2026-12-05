@@ -3,10 +3,8 @@
 import streamlit as st
 from streamlit.navigation.page import StreamlitPage
 
-from frontend.components.pages_container import PagesContainer
+from frontend.navigation.navigation_fabric import get_pages_container
 
-pages: list[StreamlitPage] = PagesContainer.get_pages()
-app_start_page: StreamlitPage = st.navigation(pages)
-
-if __name__ == "__main__":
-    app_start_page.run()
+pages: dict[str, list[StreamlitPage]] = get_pages_container()
+pages_navigation: StreamlitPage = st.navigation(pages)
+pages_navigation.run()

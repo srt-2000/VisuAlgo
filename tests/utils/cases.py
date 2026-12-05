@@ -34,6 +34,17 @@ INDEXES_AND_STATUS_RESULTS: tuple[tuple[int, int, str], ...] = (
 )
 """``(current index, last index, expected status)`` cases."""
 
+LENGTHS_AND_STATUS_RESULTS: tuple[tuple[int, int, str], ...] = (
+    (1, 3, SortingStatus.SORTING),
+    (0, 678, SortingStatus.SORTING),
+    (0, 0, SortingStatus.READY),
+    (2, 2, SortingStatus.READY),
+    (-1, 1, SortingStatus.SORTING),
+    (-1, 0, SortingStatus.SORTING),
+    (-1, -1, SortingStatus.READY),
+)
+"""``(result_len, array_len, expected_status)`` cases; negatives raise ``ValueError``."""
+
 UNDERSCORE_REMOVING_DATA_SET: tuple[dict[str, Any], ...] = (
     {"with_underscore": [1, 2, 3]},
     {"with no underscore": [1, 2, 3]},
@@ -47,3 +58,14 @@ UNDERSCORE_REMOVING_DATA_SET: tuple[dict[str, Any], ...] = (
     },
 )
 """Dict samples for underscore-to-space key cleanup tests."""
+
+INVARIANTS_UNPACK_SUBLISTS: tuple[tuple[list[int], ...], ...] = (
+    ([2, 8, 4], [], [3, 10], [-2, 0]),
+    ([], [], [], []),
+    ([], [], [1], [-2]),
+    ([2, 8, 4], [0, 15, 4], [3, 3, 3], [4, 4, 40]),
+    ([-2, -8, -4], [], [-3, -10], [-2, -0]),
+    ([],),
+    (),
+)
+"""Nested int-list tuples for flatten / unpack helper tests."""
