@@ -6,3 +6,9 @@ __pycache__
 todo.txt
 .streamlit/
 secrets.toml
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.cursorignore
+AGENTS.md
+.cursor/
