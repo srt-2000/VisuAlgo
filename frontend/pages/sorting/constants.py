@@ -3,7 +3,6 @@
 from enum import StrEnum
 
 
-
 class Messages(StrEnum):
     """Short captions above the unsorted and sorted lists."""
 

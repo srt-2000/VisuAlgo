@@ -1,11 +1,16 @@
 """Unit tests for ``BasePagesContainer.get_pages``."""
 
-from __future__ import annotations
-
 from streamlit.navigation.page import StreamlitPage
 
-from tests.frontend.navigation.conftest import SinglePage, MultiPage, MixedAttrs, \
-    ChildWithOwnPage, ChildWithoutOwnPages, ParentWithPage, EmptyPages
+from tests.frontend.navigation.conftest import (
+    ChildWithoutOwnPages,
+    ChildWithOwnPage,
+    EmptyPages,
+    MixedAttrs,
+    MultiPage,
+    ParentWithPage,
+    SinglePage,
+)
 
 
 class TestBasePagesContainerGetPages:
