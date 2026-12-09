@@ -26,35 +26,39 @@ Sidebar groups pages into **Searching** and **Sorting** (plus About at the top).
   <tbody>
     <tr>
       <td>Python 3.12+</td>
-      <td>Runtime</td>
+      <td>Runtime (<code>requires-python = "&gt;=3.12"</code>)</td>
     </tr>
     <tr>
-      <td><a href="https://streamlit.io/">Streamlit</a> 1.65</td>
+      <td><a href="https://streamlit.io/">Streamlit</a> 1.65.0</td>
       <td>UI and navigation</td>
     </tr>
     <tr>
-      <td>Pandas 3.0</td>
+      <td>Pandas 3.0.6</td>
       <td>Step logs rendered as tables</td>
     </tr>
     <tr>
-      <td>loguru</td>
+      <td>pandas-stubs 3.0.5.260914</td>
+      <td>Dev group: typing stubs for pandas</td>
+    </tr>
+    <tr>
+      <td>loguru 0.7.3</td>
       <td>Service-layer warnings</td>
     </tr>
     <tr>
-      <td>Pytest 9</td>
+      <td>Pytest 9.1.1</td>
       <td>Unit tests</td>
     </tr>
     <tr>
-      <td>Ruff 0.17</td>
-      <td>Format and lint</td>
+      <td>Ruff 0.17.0</td>
+      <td>Format and lint (line length 120, double quotes)</td>
     </tr>
     <tr>
-      <td>mypy 2.4</td>
-      <td>Static typing (<code>strict</code> on application code)</td>
+      <td>mypy 2.4.0</td>
+      <td>Static typing (<code>strict = true</code>; tests relax <code>disallow_untyped_defs</code>)</td>
     </tr>
     <tr>
       <td><a href="https://docs.astral.sh/uv/">uv</a></td>
-      <td>Lockfile and dependency sync</td>
+      <td>Lockfile and dependency sync (<code>uv sync</code> installs the <code>dev</code> group)</td>
     </tr>
   </tbody>
 </table>
@@ -95,10 +99,10 @@ VisuAlgo/
 │   │   ├── constants.py               # log column labels and messages
 │   │   └── exceptions.py
 │   └── utils/
-│       ├── common.py                  # flatten partition buckets (quick sort UI)
+│       ├── common.py                  # unpack_sublists_to_array (quick-sort buckets)
 │       ├── dataframe.py               # log DTO → pandas DataFrame
 │       ├── elements.py                # slider midpoint helper
-│       ├── sorting.py                 # random list + sort status helper
+│       ├── sorting.py                 # random list + two sort-status helpers
 │       └── constants.py               # DataFrame row-label literals
 ├── frontend/
 │   ├── domains/
@@ -124,14 +128,24 @@ VisuAlgo/
 │   │       └── merge/                 # page, content
 │   └── element_settings.py            # shared titles, icons, table/slider literals
 ├── tests/
-│   ├── algorithms/
-│   │   ├── binary_search/             # iter_steps invariants + golden cases
-│   │   └── sorting/                   # bubble / insertion / selection / quick / merge
-│   ├── domains/                       # BaseAlgorithmLogDTO.clear
-│   ├── services/
-│   │   ├── binary_search/             # ProcessDataLogger recording and errors
-│   │   └── sorting/                   # bubble / insertion / selection / quick / merge
-│   └── utils/                         # sorting helpers, dataframe builder, common
+│   ├── backend/
+│   │   ├── algorithms/
+│   │   │   ├── binary_search/         # iter_steps invariants + golden cases
+│   │   │   └── sorting/
+│   │   │       ├── bubble_sort/
+│   │   │       ├── insertion_sort/
+│   │   │       ├── selection_sort/
+│   │   │       ├── quick/
+│   │   │       └── merge/
+│   │   ├── domains/                   # BaseAlgorithmLogDTO.clear
+│   │   ├── services/
+│   │   │   ├── binary_search/         # ProcessDataLogger recording and errors
+│   │   │   └── sorting/               # bubble / insertion / selection / quick / merge
+│   │   └── utils/                     # sorting helpers, dataframe builder, unpack
+│   └── frontend/
+│       ├── navigation/                # page containers and sidebar map
+│       └── session/
+│           └── sorting/               # get_sorting_page_state
 ├── .streamlit_example/
 │   └── example_secrets.toml           # template for local page paths
 ├── main.py                            # st.navigation entrypoint
@@ -173,7 +187,7 @@ Streamlit page
     </tr>
     <tr>
       <td><code>backend/utils</code></td>
-      <td>Small shared helpers for pages and tests</td>
+      <td>Shared helpers for algorithms, pages, and tests (pandas only in <code>dataframe.py</code>)</td>
     </tr>
     <tr>
       <td><code>frontend/session</code> + <code>frontend/domains</code></td>
@@ -187,15 +201,17 @@ Streamlit page
 </table>
 
 Simple sorts reuse `BaseSortStepValueObject` / `BaseSortAlgorithmLogDTO` from
-`backend/domains/base.py`. Quick and merge add their own step VOs and log DTOs on
-top of the recursion bases in the same module (see `backend/domains/sorting.py`).
+`backend/domains/base.py`. Quick and merge subclass
+`BaseRecursionSortStepValueObject` / `BaseRecursionSortAlgorithmLogDTO` with their
+own step VOs and log DTOs in `backend/domains/sorting.py`.
 Each sorter still has its own `iter_steps` engine and `*ProcessDataLogger`.
 
 To add another demo, follow the same path: domain types and log DTO → `iter_steps`
 implementation → `*ProcessDataLogger` → page package under `frontend/pages/` →
 register a `StreamlitPage` in the matching container under
 `frontend/navigation/pages_containers.py` → add the script path to Streamlit
-secrets → tests under `tests/algorithms`, `tests/services`, and any new utils.
+secrets → tests under `tests/backend/` (algorithms, services, domains, utils)
+and `tests/frontend/` when navigation or session state changes.
 For a new sorting page, also add a `PageName` key and use `get_sorting_page_state`.
 
 ## Getting started
@@ -212,7 +228,7 @@ uv sync
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-pip install "streamlit==1.65.0" "loguru>=0.7.3" "pandas>=3.0.6" "pytest>=9.1.1" "ruff==0.17.0" "mypy==2.4.0"
+pip install "streamlit==1.65.0" "loguru>=0.7.3" "pandas>=3.0.6" "pytest>=9.1.1" "ruff==0.17.0" "mypy==2.4.0" "pandas-stubs>=3.0.5.260914"
 ```
 
 ### Streamlit secrets
@@ -274,6 +290,8 @@ make dev
 ```bash
 make test
 # or: uv run pytest -v
+# one layer: uv run pytest -v tests/backend
+# or: uv run pytest -v tests/frontend
 ```
 
 Type-check application code (optional):

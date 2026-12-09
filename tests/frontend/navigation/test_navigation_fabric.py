@@ -1,6 +1,6 @@
 """Smoke tests for ``get_pages_container`` wiring."""
 
-from streamlit.navigation.page import StreamlitPage, Page
+from streamlit.navigation.page import Page, StreamlitPage
 
 from frontend.navigation.element_settings import LeftNavigationSubMenuNames
 from frontend.navigation.navigation_fabric import get_pages_container
