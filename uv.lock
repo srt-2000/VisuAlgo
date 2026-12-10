@@ -1253,10 +1253,7 @@ version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
     { name = "loguru" },
-    { name = "mypy" },
     { name = "pandas" },
-    { name = "pytest" },
-    { name = "ruff" },
     { name = "streamlit" },
 ]
 
@@ -1264,24 +1261,23 @@ dependencies = [
 dev = [
     { name = "mypy" },
     { name = "pandas-stubs" },
+    { name = "pytest" },
     { name = "ruff" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "loguru", specifier = ">=0.7.3" },
-    { name = "mypy", specifier = "==2.4.0" },
     { name = "pandas", specifier = ">=3.0.6" },
-    { name = "pytest", specifier = ">=9.1.1" },
-    { name = "ruff", specifier = "==0.17.0" },
     { name = "streamlit", specifier = "==1.65.0" },
 ]
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "mypy", specifier = ">=2.3.1" },
+    { name = "mypy", specifier = "==2.4.0" },
     { name = "pandas-stubs", specifier = ">=3.0.5.260914" },
-    { name = "ruff", specifier = ">=0.16.9" },
+    { name = "pytest", specifier = ">=9.1.1" },
+    { name = "ruff", specifier = "==0.17.0" },
 ]
 
 [[package]]

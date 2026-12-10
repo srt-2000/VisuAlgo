@@ -46,15 +46,15 @@ Sidebar groups pages into **Searching** and **Sorting** (plus About at the top).
     </tr>
     <tr>
       <td>Pytest 9.1.1</td>
-      <td>Unit tests</td>
+      <td>Dev group: unit tests</td>
     </tr>
     <tr>
       <td>Ruff 0.17.0</td>
-      <td>Format and lint (line length 120, double quotes)</td>
+      <td>Dev group: format and lint (line length 120, double quotes)</td>
     </tr>
     <tr>
       <td>mypy 2.4.0</td>
-      <td>Static typing (<code>strict = true</code>; tests relax <code>disallow_untyped_defs</code>)</td>
+      <td>Dev group: static typing (<code>strict = true</code>; tests relax <code>disallow_untyped_defs</code>)</td>
     </tr>
     <tr>
       <td><a href="https://docs.astral.sh/uv/">uv</a></td>
@@ -149,6 +149,8 @@ VisuAlgo/
 ├── .streamlit_example/
 │   └── example_secrets.toml           # template for local page paths
 ├── main.py                            # st.navigation entrypoint
+├── Dockerfile                         # server image; expects .streamlit/secrets.toml
+├── .dockerignore
 ├── makefile
 ├── pyproject.toml
 └── uv.lock
@@ -283,6 +285,28 @@ Do not commit real secrets; `.streamlit/secrets.toml` should stay local.
 ```bash
 make dev
 # or: uv run streamlit run main.py
+```
+
+## Docker
+
+Prepare Streamlit secrets in the build context (the directory is gitignored):
+
+```bash
+cp -a .streamlit_example .streamlit
+mv .streamlit/example_secrets.toml .streamlit/secrets.toml
+```
+
+Keep `project_pages_paths` pointed at `frontend/pages/...`. Then build and run (container listens on `8501`):
+
+```bash
+docker build -t visualgo .
+docker run --rm -p 8501:8501 visualgo
+```
+
+Open `http://<server>:8501`. To pick up a secrets change without rebuilding, mount the directory over the copy baked into the image:
+
+```bash
+docker run --rm -p 8501:8501 -v "$PWD/.streamlit:/app/.streamlit:ro" visualgo
 ```
 
 ## Tests

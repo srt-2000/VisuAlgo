@@ -5,10 +5,7 @@ description = "App for visualisation famous algorithms implementation"
 requires-python = ">=3.12"
 dependencies = [
     "loguru>=0.7.3",
-    "mypy==2.4.0",
     "pandas>=3.0.6",
-    "pytest>=9.1.1",
-    "ruff==0.17.0",
     "streamlit==1.65.0",
 ]
 
@@ -17,9 +14,10 @@ pythonpath = ["."]
 
 [dependency-groups]
 dev = [
-    "mypy>=2.3.1",
+    "mypy==2.4.0",
     "pandas-stubs>=3.0.5.260914",
-    "ruff>=0.16.9",
+    "pytest>=9.1.1",
+    "ruff==0.17.0",
 ]
 
 [tool.ruff]
